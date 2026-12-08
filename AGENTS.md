@@ -6,7 +6,7 @@ Build a working online shop quickly for a React finals project using React, Type
 
 ## Project Structure & Module Organization
 
-Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). The `src/` directory contains the React app, Redux state, pages, and styles. The `public/products/` directory contains local demo product images. `dist/` is generated build output and is ignored by Git.
+Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). The `src/` directory contains the React app, Redux state, pages, and styles. The `public/products/` directory contains local demo product images. `.github/workflows/` contains CI and deployment automation. `dist/` is generated build output and is ignored by Git.
 
 ## Build, Test, and Development Commands
 
@@ -22,5 +22,5 @@ There is no test framework or coverage target yet. Add focused tests with each n
 
 ## Commit & Pull Request Guidelines
 
-No Git history is available here, so there is no established commit convention. Use short, imperative subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
+Work on a feature branch and open a pull request into `main`; do not push feature work directly to `main`. The GitHub Actions workflow verifies pull requests and deploys tested `main` commits to Vercel. Use short, imperative subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
 
