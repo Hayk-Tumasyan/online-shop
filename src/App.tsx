@@ -9,6 +9,7 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { AccountPage } from './pages/AccountPage';
 import { OrdersPage } from './pages/OrdersPage';
+import { CheckoutSuccessPage } from './pages/CheckoutSuccessPage';
 import { ShopProvider } from './app/ShopProvider';
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="*" element={<NotFoundPage />} />
