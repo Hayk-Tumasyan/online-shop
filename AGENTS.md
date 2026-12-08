@@ -6,7 +6,7 @@ Build a working online shop quickly for a React finals project using React, Type
 
 ## Project Structure & Module Organization
 
-Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). The `src/` directory contains the React app, Redux state, pages, and styles. The `public/products/` directory contains local demo product images. `.github/workflows/` contains CI and deployment automation. `dist/` is generated build output and is ignored by Git.
+Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). The `src/` directory contains the React app, Redux state, pages, and styles. The `public/products/` directory contains local demo product images. `.github/workflows/` contains CI checks. `dist/` is generated build output and is ignored by Git.
 
 ## Build, Test, and Development Commands
 
@@ -22,5 +22,5 @@ There is no test framework or coverage target yet. Add focused tests with each n
 
 ## Commit & Pull Request Guidelines
 
-Work on a feature branch and open a pull request into `main`; do not push feature work directly to `main`. GitHub Actions verifies pull requests. Vercel's Git integration deploys merges to `main`. Use short, imperative subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
+Use this pipeline for every future code or repository configuration change: create a dedicated branch, commit and push that branch, open a pull request into `main`, wait for the GitHub Actions `Verify` check to pass, and merge the pull request. Never push changes directly to `main` or bypass the required check. Vercel's Git integration then deploys the merged `main` commit; confirm that deployment succeeds. Use short, imperative commit subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
 
