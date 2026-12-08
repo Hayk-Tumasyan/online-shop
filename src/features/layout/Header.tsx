@@ -42,7 +42,7 @@ export function Header() {
           <button type="submit">Search</button>
         </form>
         <div className="header-actions">
-          <span className="account-label" title="Accounts will be available after the Supabase integration"><UserRound size={21} /> Account coming soon</span>
+          <Link className="account-label" to="/account"><UserRound size={21} /> Account</Link>
           <span className="action-divider" />
           <Link to="/cart" className="cart-link" aria-label={`Cart with ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}><ShoppingCart size={22} /> <span>Cart</span>{cartCount > 0 && <b>{cartCount}</b>}</Link>
         </div>

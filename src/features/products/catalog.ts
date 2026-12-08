@@ -1,7 +1,19 @@
-import productData from './products.json';
 import type { Category, CategoryId, Product } from './types';
 
-export const products = productData as Product[];
+export const products: Product[] = [];
+
+export function setProducts(next: Product[]) {
+  products.splice(0, products.length, ...next);
+}
+
+export function productFromRow(row: Record<string, unknown>): Product {
+  return {
+    id: Number(row.id), name: String(row.name), description: String(row.description),
+    price: Number(row.price_cents) / 100, originalPrice: Number(row.original_price_cents) / 100,
+    rating: Number(row.rating), stock: Number(row.stock), brand: String(row.brand),
+    category: row.category as CategoryId, image: String(row.image)
+  };
+}
 
 export const categories: Category[] = [
   { id: 'groceries', name: 'Groceries & fruits', shortName: 'Groceries', image: '/products/30.webp' },
