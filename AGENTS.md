@@ -22,5 +22,5 @@ There is no test framework or coverage target yet. Add focused tests with each n
 
 ## Commit & Pull Request Guidelines
 
-Work on a feature branch and open a pull request into `main`; do not push feature work directly to `main`. The GitHub Actions workflow verifies pull requests and deploys tested `main` commits to Vercel. Use short, imperative subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
+Work on a feature branch and open a pull request into `main`; do not push feature work directly to `main`. GitHub Actions verifies pull requests. Vercel's Git integration deploys merges to `main`. Use short, imperative subjects such as `Add cart quantity controls`. Pull requests should explain the user-facing change, list verification commands and results, link relevant issues, and include screenshots for visible UI changes. Keep each pull request focused enough to review and test independently.
 
