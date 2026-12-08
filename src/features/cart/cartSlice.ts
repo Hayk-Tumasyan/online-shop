@@ -18,10 +18,7 @@ export const loadCart = (): CartState => {
       const items = JSON.parse(saved);
       if (Array.isArray(items)) {
         return {
-          items: items.filter((item) => {
-            const product = getProductById(item.productId);
-            return product && product.stock > 0 && Number.isInteger(item.quantity) && item.quantity > 0;
-          }).map((item) => ({ productId: item.productId, quantity: Math.min(item.quantity, getProductById(item.productId)!.stock) }))
+          items: items.filter((item) => Number.isInteger(item.productId) && Number.isInteger(item.quantity) && item.quantity > 0)
         };
       }
     }
@@ -35,6 +32,9 @@ const cartSlice = createSlice({
   name: 'cart',
   initialState: { items: [] } as CartState,
   reducers: {
+    replaceCart(state, action: PayloadAction<CartItem[]>) {
+      state.items = action.payload;
+    },
     addToCart(state, action: PayloadAction<number>) {
       const product = getProductById(action.payload);
       if (!product || product.stock <= 0) return;
@@ -60,7 +60,7 @@ const cartSlice = createSlice({
   }
 });
 
-export const { addToCart, setQuantity, removeFromCart, clearCart } = cartSlice.actions;
+export const { addToCart, setQuantity, removeFromCart, clearCart, replaceCart } = cartSlice.actions;
 export default cartSlice.reducer;
 
 export const getCartQuantity = (items: CartItem[]) => items.reduce((sum, item) => sum + item.quantity, 0);

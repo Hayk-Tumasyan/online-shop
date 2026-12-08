@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import reducer, { addToCart, getCartQuantity, getOrderSummary, removeFromCart, setQuantity } from './cartSlice';
 import type { Product } from '../products/types';
+import productData from '../products/products.json';
+import { setProducts } from '../products/catalog';
+
+setProducts(productData as Product[]);
 
 const product = { id: 1, price: 25 } as Product;
 

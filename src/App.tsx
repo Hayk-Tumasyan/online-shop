@@ -7,10 +7,13 @@ import { ProductPage } from './pages/ProductPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { AccountPage } from './pages/AccountPage';
+import { OrdersPage } from './pages/OrdersPage';
+import { ShopProvider } from './app/ShopProvider';
 
 export default function App() {
   return (
-    <>
+    <ShopProvider>
       <Header />
       <main>
         <Routes>
@@ -20,10 +23,12 @@ export default function App() {
           <Route path="/product/:productId" element={<ProductPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/orders" element={<OrdersPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
-    </>
+    </ShopProvider>
   );
 }

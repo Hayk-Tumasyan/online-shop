@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { categories, getProductsByCategory, products } from '../features/products/catalog';
 import { ProductSection } from '../features/products/ProductSection';
 
-const heroProduct = products.find((product) => product.id === 106)!;
-
 export function HomePage() {
+  const heroProduct = products.find((product) => product.id === 106) ?? products[0];
+  if (!heroProduct) return <div className="container empty-state">Loading products…</div>;
   const electronics = getProductsByCategory('electronics');
   const groceries = getProductsByCategory('groceries');
   const home = getProductsByCategory('home-kitchen');

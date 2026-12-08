@@ -1,10 +1,11 @@
 # MegaMart online shop
 
-A React finals project inspired by the [MegaMart Figma template](https://www.figma.com/design/5mvAGUE89fxM5hotoWOhlG/Ecommerce-Website-Design--Community-?node-id=22-474&p=f). The current version covers stages 1–3: a responsive storefront, product catalog, search and sorting, product details, a cart, and a checkout summary. Products are local demo data. Accounts, saved carts, database orders, and test payments arrive in stages 4–5.
+A React finals project inspired by the [MegaMart Figma template](https://www.figma.com/design/5mvAGUE89fxM5hotoWOhlG/Ecommerce-Website-Design--Community-?node-id=22-474&p=f). The shop has a responsive storefront, Supabase catalog and accounts, a Redux cart, and a checkout summary.
 
 ## Requirements and commands
 
 Use Node.js 20.19+ and npm 10+, or Bun 1.4+. Install dependencies with `npm install` (or `bun install`).
+Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key. The publishable key is safe to use in the browser; row level security controls access.
 
 | Command | Purpose |
 | --- | --- |
@@ -19,7 +20,8 @@ In an environment with Bun but no Node/npm, replace `npm run` with `bun run` and
 ## How the app is organized
 
 - `src/app/store.ts`: Redux store and typed hooks. It saves the cart to browser local storage.
-- `src/features/products/`: Product types, demo catalog, and reusable product cards.
+- `src/app/ShopProvider.tsx`: Loads the Supabase catalog and account session, then syncs a signed in cart.
+- `src/features/products/`: Product types, Supabase row mapping, and reusable product cards.
 - `src/features/catalog/`: Search and sorting state and filtering logic.
 - `src/features/cart/`: Cart state, quantity actions, order calculations, and summary UI.
 - `src/features/layout/`: Header, category navigation, and footer.
@@ -28,7 +30,7 @@ In an environment with Bun but no Node/npm, replace `npm run` with `bun run` and
 - `src/styles.css`: Responsive styles for the Figma-inspired design.
 - `dist/`: Generated output for Vercel; do not edit this directory.
 
-Product images and demo details come from [DummyJSON](https://dummyjson.com/), downloaded into `public/products/` so the storefront works without live catalog requests. Prices use USD as a temporary demo currency and should be confirmed before payment integration.
+Product images and demo details come from [DummyJSON](https://dummyjson.com/), downloaded into `public/products/`. Product records and prices are read from Supabase. The SQL schema and seed catalog are in `supabase/migrations/`.
 
 ## Shopping flow
 
@@ -36,7 +38,7 @@ Open the home page, select a category or search for a product, open its detail p
 
 ## Next stages
 
-Stage 4 will replace local product data with Supabase tables and add accounts, saved carts, orders, and row level security. Stage 5 will create Stripe test Checkout Sessions from server verified prices and update order status through a verified webhook. No live payment keys are used.
+Stage 4 stores the catalog and signed in carts in Supabase, adds email accounts and an order history page, and protects user data with row level security. Stage 5 will create Stripe test Checkout Sessions from server verified prices and update order status through a verified webhook. No live payment keys are used.
 
 For Vercel, the Vite build command is `npm run build` and the output directory is `dist`. `vercel.json` rewrites client side routes to `index.html`.
 
