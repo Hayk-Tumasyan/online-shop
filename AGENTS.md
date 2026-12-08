@@ -6,7 +6,7 @@ Build a working online shop quickly for a React finals project using React, Type
 
 ## Project Structure & Module Organization
 
-The shop has not been built yet. Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). Document new top-level directories here.
+Keep application code in `src/`, static assets in `public/`, and tests beside the code they cover or in `tests/`. Group UI, state, and styles by feature (for example, `src/features/cart/`). The `src/` directory contains the React app, Redux state, pages, and styles. The `public/products/` directory contains local demo product images. `dist/` is generated build output and is ignored by Git.
 
 ## Build, Test, and Development Commands
 
