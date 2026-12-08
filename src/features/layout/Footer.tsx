@@ -21,7 +21,7 @@ export function Footer() {
         </div>
         <div>
           <h3>About this demo</h3>
-          <ul><li>Built with React and TypeScript</li><li>Cart powered by Redux</li><li>Products stored locally for now</li></ul>
+          <ul><li>Built with React and TypeScript</li><li>Cart powered by Redux</li><li>Products and orders stored in Supabase</li><li>Payments use Stripe test mode</li></ul>
           <div className="newsletter-note"><Sparkles size={18} /> More features are on the way.</div>
         </div>
       </div>
