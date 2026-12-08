@@ -39,3 +39,9 @@ Open the home page, select a category or search for a product, open its detail p
 Stage 4 will replace local product data with Supabase tables and add accounts, saved carts, orders, and row level security. Stage 5 will create Stripe test Checkout Sessions from server verified prices and update order status through a verified webhook. No live payment keys are used.
 
 For Vercel, the Vite build command is `npm run build` and the output directory is `dist`. `vercel.json` rewrites client side routes to `index.html`.
+
+## Branches and automatic deployment
+
+Work on a branch such as `feature/supabase-catalog`, push it, and open a pull request into `main`. The [GitHub Actions workflow](.github/workflows/verify.yml) runs lint, tests, and a production build for the PR. GitHub branch protection requires a pull request and the `Verify` check before merging, including for administrators. After a passing PR merges into `main`, Vercel's Git integration deploys the new commit automatically.
+
+Connect the Vercel project to this GitHub repository and set its production branch to `main`. Configure the Vite build command as `npm run build` and output directory as `dist`. Vercel deployment does not require GitHub repository secrets. Set application environment variables for Supabase and Stripe in the Vercel project's settings when those features are added. Do not commit `.vercel/` or tokens.
