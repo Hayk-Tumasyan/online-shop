@@ -1,56 +1,79 @@
-# MegaMart online shop
+# MegaMart
 
-A React finals project inspired by the [MegaMart Figma template](https://www.figma.com/design/5mvAGUE89fxM5hotoWOhlG/Ecommerce-Website-Design--Community-?node-id=22-474&p=f). The shop has a responsive storefront, Supabase catalog and accounts, a Redux cart, and Stripe sandbox checkout.
+MegaMart is a responsive online shop built for a React and TypeScript finals project. Shoppers can browse products, search and sort the catalog, manage a cart, create an account, and place a test order. The interface is inspired by the [MegaMart Figma design](https://www.figma.com/design/5mvAGUE89fxM5hotoWOhlG/Ecommerce-Website-Design--Community-?node-id=22-474&p=f).
 
-## Requirements and commands
+## Features
 
-Use Node.js 20.19+ and npm 10+, or Bun 1.4+. Install dependencies with `npm install` (or `bun install`).
-Copy `.env.example` to `.env.local` and fill in the Supabase project URL and publishable key. The publishable key is safe to use in the browser; row level security controls access. Keep the Stripe and checkout secrets server side and use only `sk_test_` keys. Local Stripe checkout requires Vercel's development server (`vercel dev`) to serve `api/` functions; Vite alone serves the storefront.
+- Browse products by category and open product detail pages.
+- Search products and sort them by price or rating.
+- Add products to a cart, change quantities, and review the order total.
+- Create an email account and sign in with Supabase Auth, then view order history.
+- Save the cart in browser local storage; signed in users also sync their cart with Supabase.
+- Complete checkout with Stripe **test mode**. No real payments are accepted.
+
+## Tech stack
+
+| Part | Technology |
+| --- | --- |
+| Interface | React, TypeScript, Vite, React Router, CSS |
+| App state | Redux Toolkit and React Redux |
+| Catalog, accounts, carts, orders | Supabase |
+| Test payments | Stripe Checkout and Vercel Functions |
+| Tests and checks | Vitest, ESLint, TypeScript |
+| Hosting | Vercel |
+
+## Run locally
+
+You need Node.js **20.19+** and npm **10+**. You also need a Supabase project with the SQL migrations in `supabase/migrations/` applied.
+
+Bun **1.4+** also works. Use `bun install` and replace `npm run <script>` with `bun run <script>` if you use Bun.
+
+1. Install dependencies: `npm install`.
+2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for your Supabase project.
+3. Start the storefront: `npm run dev`.
+4. Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+The storefront needs Supabase to load its catalog. Account creation uses Supabase Auth and may require email confirmation. Your Supabase project's email delivery settings determine whether confirmation messages arrive; the default sender has previously hit a rate limit during testing.
+
+To run **test checkout** locally, also set `STRIPE_SECRET_KEY` (an `sk_test_` key), `STRIPE_WEBHOOK_SECRET`, `CHECKOUT_SHARED_SECRET`, and `SHOP_URL` in `.env.local`. Configure `private.checkout_config` in Supabase to match `CHECKOUT_SHARED_SECRET`. Run `vercel dev` so the functions in `api/` are available; `npm run dev` serves only the storefront. Never commit secret values. See [the review guide](docs/review-guide.md) for more setup context.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Type check and create a production build in `dist/` |
-| `npm run preview` | Preview the production build |
+| `npm run dev` | Start the Vite storefront |
+| `npm run build` | Type check and build the production app in `dist/` |
+| `npm run preview` | Preview a production build |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run all Vitest tests |
+| `npm test` | Run the Vitest suite |
 
-In an environment with Bun but no Node/npm, replace `npm run` with `bun run` and `npm test` with `bun run test`.
+## Project structure
 
-## How the app is organized
+```text
+api/                     Vercel checkout and Stripe webhook functions
+public/products/         Product images served as static assets
+src/
+  app/                   Redux store, Supabase client, auth and shop provider
+  features/
+    cart/                 Cart slice, calculations, summary and tests
+    catalog/              Search, sorting and filtering state
+    layout/               Shared header and footer
+    products/             Product types, catalog mapping and cards
+  pages/                  Route pages for shopping, accounts and checkout
+  App.tsx                 Routes and shared page layout
+  main.tsx                React entry point
+  styles.css              Site-wide responsive styles
+supabase/migrations/      Database schema, seed products and checkout functions
+docs/                     Review guide and verification notes
+.github/workflows/        Pull request verification
+```
 
-- `src/app/store.ts`: Redux store and typed hooks. It saves the cart to browser local storage.
-- `src/app/ShopProvider.tsx`: Loads the Supabase catalog and account session, then syncs a signed in cart.
-- `api/checkout.ts`: Verifies the signed in user, asks Supabase to price the cart, then starts a Stripe test Checkout Session.
-- `api/stripe-webhook.ts`: Verifies Stripe's signature and marks the matching order paid.
-- `src/features/products/`: Product types, Supabase row mapping, and reusable product cards.
-- `src/features/catalog/`: Search and sorting state and filtering logic.
-- `src/features/cart/`: Cart state, quantity actions, order calculations, and summary UI.
-- `src/features/layout/`: Header, category navigation, and footer.
-- `src/pages/`: Home, catalog, product detail, cart, checkout summary, and fallback pages.
-- `public/products/`: Local demo product images.
-- `src/styles.css`: Responsive styles for the Figma-inspired design.
-- `dist/`: Generated output for Vercel; do not edit this directory.
+## How the shop works
 
-Product images and demo details come from [DummyJSON](https://dummyjson.com/), downloaded into `public/products/`. Product records and prices are read from Supabase. The SQL schema and seed catalog are in `supabase/migrations/`.
+`ShopProvider` loads products and the current account session from Supabase. `App.tsx` chooses the page for each URL. Product cards and detail pages dispatch Redux cart actions. The cart slice holds product IDs and quantities; `store.ts` restores them from local storage on startup and saves changes. For a signed in user, `ShopProvider` also reads and writes the `cart_items` table.
 
-## Shopping flow
+At checkout, the browser sends the cart and the user's session token to `api/checkout.ts`. The server verifies the user and asks Supabase to create an order using current database prices. It then opens a Stripe test Checkout Session. `api/stripe-webhook.ts` verifies Stripe's webhook signature before marking a paid order complete. The [review guide](docs/review-guide.md) explains the main files, Redux actions, selectors, and data flow in more detail.
 
-Open the home page, select a category or search for a product, open its detail page, add it to the cart, adjust quantities, and review the checkout total. Delivery is free at $100 or more; otherwise the charge is $6.99. Sign in and select Stripe test checkout. The server creates an order from current Supabase prices, Stripe handles the test payment, and the verified webhook marks the order paid. Use Stripe test card `4242 4242 4242 4242`, any future expiry, and any CVC. No live payment keys are configured.
+## Deployment and verification
 
-## Next stages
+Vercel builds the site with `npm run build` and serves `dist/`. Set the variables from `.env.example` in the Vercel project, with server secrets kept out of the client. `vercel.json` supports client-side routes and enables Git deployments for `main`.
 
-Stage 4 stores the catalog and signed in carts in Supabase, adds email accounts and an order history page, and protects user data with row level security. Stage 5 creates Stripe test Checkout Sessions from database prices and updates order status through a verified webhook. The `private.checkout_config` secret must match `CHECKOUT_SHARED_SECRET` in Vercel; it is deliberately absent from Git. The SQL functions are callable with the publishable key only when the long server secret is supplied. Stage 6 is final verification, deployment review, and the oral handoff.
-
-For Vercel, the Vite build command is `npm run build` and the output directory is `dist`. `vercel.json` rewrites client side routes to `index.html`.
-
-## Branches and automatic deployment
-
-Work on a branch such as `feature/supabase-catalog`, push it, and open a pull request into `main`. The [GitHub Actions workflow](.github/workflows/verify.yml) runs lint, tests, and a production build for the PR. GitHub branch protection requires a pull request and the `Verify` check before merging, including for administrators. After a passing PR merges into `main`, Vercel's Git integration deploys the new commit automatically.
-
-Connect the Vercel project to this GitHub repository and set its production branch to `main`. Configure the Vite build command as `npm run build` and output directory as `dist`. `vercel.json` enables Git deployments only for `main`, so ordinary stage-branch pushes do not create previews. Vercel deployment does not require GitHub repository secrets. Set application environment variables for Supabase and Stripe in the Vercel project's settings when those features are added. Do not commit `.vercel/` or tokens.
-
-## Review handoff
-
-See [the project review guide](docs/review-guide.md) for setup, each major file, Redux actions and selectors, the checkout data flow, and practice questions.
-See [stage 6 verification](docs/verification.md) for observed shopping flows, mobile checks, deployment checks, and the remaining account signup test.
+Work on a stage branch and open a pull request into `main` when the stage is complete. The required GitHub Actions **Verify** check runs lint, tests, and the build before merge. After merge, Vercel deploys `main`. See [verification notes](docs/verification.md) for the flows already checked and the remaining live payment test.
