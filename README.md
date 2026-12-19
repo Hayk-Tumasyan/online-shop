@@ -1,7 +1,6 @@
 # MegaMart
 
-MegaMart is a responsive online shop built for a React and TypeScript finals project. Shoppers can browse products, search and sort the catalog, manage a cart, create an account, and place a test order. The interface is inspired by the [MegaMart Figma design](https://www.figma.com/design/5mvAGUE89fxM5hotoWOhlG/Ecommerce-Website-Design--Community-?node-id=22-474&p=f).
-
+MegaMart is a responsive online shop built for a React and TypeScript finals project. Shoppers can browse products, search and sort the catalog, manage a cart, create an account, and place a test order.
 ## Features
 
 - Browse products by category and open product detail pages.
